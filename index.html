@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Com Tam — Wear the Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ed;
+    --accent: #750bbc;
+    --mid: #1e1e1e;
+    --muted: #6b6660;
+    --border: rgba(245,242,237,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav ul {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  nav ul a {
+    color: var(--white); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+    opacity: 0.7; transition: opacity 0.2s;
+  }
+
+  nav ul a:hover { opacity: 1; }
+
+  .nav-cta {
+    background: var(--accent); color: var(--white) !important;
+    padding: 0.6rem 1.4rem; opacity: 1 !important;
+    border-radius: 2px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 3rem 6rem 3rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 2.5rem; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 2rem;
+  }
+
+  h1 .line-alt { color: var(--accent); }
+  h1 .line-outline {
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.75;
+    color: rgba(245,242,237,0.6);
+    max-width: 380px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    padding: 1rem 2.2rem; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: #c73a14; transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--white); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.15em;
+    text-transform: uppercase; opacity: 0.6;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: opacity 0.2s;
+  }
+
+  .btn-ghost:hover { opacity: 1; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: #131313;
+  }
+
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #141414 0%, #1a1a1a 50%, #0e0e0e 100%);
+    position: relative;
+  }
+
+  .hero-shape {
+    position: absolute;
+    width: 420px; height: 560px;
+    background: var(--accent);
+    opacity: 0.08;
+    border-radius: 50% 30% 60% 40%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: morph 8s ease-in-out infinite;
+  }
+
+  @keyframes morph {
+    0%, 100% { border-radius: 50% 30% 60% 40%; }
+    33% { border-radius: 30% 60% 40% 70%; }
+    66% { border-radius: 60% 40% 30% 50%; }
+  }
+
+  .hero-product-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10rem; letter-spacing: -0.02em;
+    color: rgba(245,242,237,0.04);
+    position: absolute;
+    user-select: none;
+  }
+
+  .hero-badge {
+    position: absolute; bottom: 3rem; right: 3rem;
+    width: 100px; height: 100px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.08em;
+    line-height: 1.2;
+    animation: spin-slow 12s linear infinite;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-stats {
+    position: absolute; left: 3rem; bottom: 3rem;
+    display: flex; gap: 2.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; color: var(--white);
+  }
+
+  .stat-label {
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-top: 0.1rem;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; padding: 1rem 0;
+    background: var(--mid);
+  }
+
+  .marquee-track {
+    display: flex; gap: 4rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; letter-spacing: 0.15em;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+
+  .marquee-dot { color: var(--accent); font-size: 0.5rem; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* PRODUCTS */
+  .section { padding: 7rem 3rem; }
+
+  .section-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95; letter-spacing: 0.02em;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+
+  .product-card {
+    position: relative; overflow: hidden;
+    background: #111;
+    cursor: pointer;
+    aspect-ratio: 3/4;
+  }
+
+  .product-card.large { grid-column: span 2; aspect-ratio: auto; }
+
+  .product-card-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .product-card:hover .product-card-bg { transform: scale(1.03); }
+
+  .pc-pattern {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+  }
+
+  .product-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+    transform: translateY(30px);
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-info { transform: translateY(0); }
+
+  .product-cat {
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .product-price {
+    font-size: 0.9rem; color: rgba(245,242,237,0.6);
+  }
+
+  .product-add {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 42px; height: 42px;
+    background: var(--accent); border: none;
+    color: var(--white); font-size: 1.4rem;
+    cursor: pointer; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .product-card:hover .product-add { opacity: 1; }
+
+  /* FEATURES */
+  .features { background: var(--mid); padding: 7rem 3rem; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+  }
+
+  .feature-item {
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    background: rgba(245,242,237,0.02);
+    transition: background 0.3s;
+  }
+
+  .feature-item:hover { background: rgba(245,242,237,0.05); }
+
+  .feat-icon {
+    font-size: 2rem; margin-bottom: 1.5rem;
+    color: var(--accent);
+  }
+
+  .feat-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .feat-text {
+    font-size: 0.9rem; line-height: 1.7;
+    color: rgba(245,242,237,0.5);
+  }
+
+  /* PROMO BANNER */
+  .promo {
+    background: var(--accent);
+    padding: 7rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+
+  .promo-tag {
+    font-size: 0.75rem; letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,242,237,0.7);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .promo-tag::before {
+    content: ''; display: block;
+    width: 2rem; height: 1px;
+    background: rgba(245,242,237,0.5);
+  }
+
+  .promo h2 { font-size: clamp(3.5rem, 6vw, 6rem); }
+
+  .promo-right {
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 2rem;
+  }
+
+  .promo-desc {
+    font-size: 1.1rem; line-height: 1.7;
+    color: rgba(245,242,237,0.8);
+  }
+
+  .btn-white {
+    display: inline-block; background: var(--white); color: var(--black);
+    padding: 1rem 2.2rem; text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.15em;
+    text-transform: uppercase; font-weight: 500;
+    border-radius: 2px;
+    transition: opacity 0.2s, transform 0.15s;
+    align-self: flex-start;
+  }
+
+  .btn-white:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 7rem 3rem; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; margin-top: 4rem;
+  }
+
+  .testi-card {
+    background: #111;
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .testi-card:hover { border-color: rgba(232,69,26,0.4); }
+
+  .stars { color: var(--accent); margin-bottom: 1.5rem; font-size: 0.9rem; }
+
+  .testi-text {
+    font-size: 1rem; line-height: 1.75;
+    color: rgba(245,242,237,0.7); margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 1rem; }
+
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--mid);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.05em;
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  .testi-name { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.15rem; }
+  .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* NEWSLETTER */
+  .newsletter {
+    border-top: 1px solid var(--border);
+    padding: 5rem 3rem;
+    display: flex; justify-content: space-between;
+    align-items: center; gap: 4rem;
+    background: var(--mid);
+  }
+
+  .nl-left h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: 0.03em; margin-bottom: 0.5rem;
+  }
+
+  .nl-sub { color: var(--muted); font-size: 0.9rem; }
+
+  .nl-form {
+    display: flex; gap: 0; flex: 1; max-width: 480px;
+  }
+
+  .nl-input {
+    flex: 1; background: rgba(245,242,237,0.06);
+    border: 1px solid var(--border); border-right: none;
+    color: var(--white); padding: 1rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; outline: none;
+    border-radius: 2px 0 0 2px;
+    transition: border-color 0.2s;
+  }
+
+  .nl-input:focus { border-color: var(--accent); }
+  .nl-input::placeholder { color: var(--muted); }
+
+  .nl-btn {
+    background: var(--accent); color: var(--white);
+    border: none; padding: 1rem 1.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.15em;
+    text-transform: uppercase; cursor: pointer;
+    border-radius: 0 2px 2px 0;
+    transition: background 0.2s;
+  }
+
+  .nl-btn:hover { background: #c73a14; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 4rem 3rem 2.5rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 4rem;
+  }
+
+  .footer-brand .logo { display: block; margin-bottom: 1rem; font-size: 1.8rem; }
+
+  .footer-tagline {
+    font-size: 0.9rem; line-height: 1.7;
+    color: var(--muted); max-width: 220px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    color: rgba(245,242,237,0.4);
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li { margin-bottom: 0.7rem; }
+
+  .footer-col ul a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-copy { font-size: 0.8rem; color: var(--muted); }
+
+  .footer-socials { display: flex; gap: 1.5rem; }
+
+  .footer-socials a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.1em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+
+  .footer-socials a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">COM<span>T</span>AM</a>
+  <ul>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#features">About</a></li>
+    <li><a href="#">Lookbook</a></li>
+    <li><a href="#">Sale</a></li>
+    <li><a href="#" class="nav-cta">Shop Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">SS 2026 Collection</div>
+    <h1>
+      WEAR<br>
+      THE<br>
+      <span class="line-alt">FUTURE</span>
+    </h1>
+    <p class="hero-desc">
+      Precision-cut silhouettes built for those who refuse to blend in. Where material innovation meets uncompromising design.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Collection</a>
+      <a href="#" class="btn-ghost">Watch Film →</a>
+    </div>
+    <div class="hero-stats" style="margin-top:4rem;position:relative;left:auto;bottom:auto;padding-top:2rem;border-top:1px solid var(--border);">
+      <div>
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Customers</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Pieces</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <div class="hero-shape"></div>
+      <div class="hero-product-text">SS26</div>
+      <svg width="320" height="420" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1;">
+        <!-- Stylized figure/garment illustration -->
+        <rect x="110" y="60" width="100" height="240" rx="6" fill="rgba(232,69,26,0.15)" stroke="rgba(232,69,26,0.4)" stroke-width="1"/>
+        <rect x="80" y="80" width="40" height="180" rx="4" fill="rgba(232,69,26,0.08)" stroke="rgba(232,69,26,0.25)" stroke-width="1"/>
+        <rect x="200" y="80" width="40" height="180" rx="4" fill="rgba(232,69,26,0.08)" stroke="rgba(232,69,26,0.25)" stroke-width="1"/>
+        <circle cx="160" cy="45" r="22" fill="rgba(245,242,237,0.08)" stroke="rgba(245,242,237,0.2)" stroke-width="1"/>
+        <rect x="130" y="300" width="30" height="80" rx="3" fill="rgba(245,242,237,0.05)" stroke="rgba(245,242,237,0.15)" stroke-width="1"/>
+        <rect x="160" y="300" width="30" height="80" rx="3" fill="rgba(245,242,237,0.05)" stroke="rgba(245,242,237,0.15)" stroke-width="1"/>
+        <!-- geometric detail lines -->
+        <line x1="110" y1="140" x2="210" y2="140" stroke="rgba(232,69,26,0.3)" stroke-width="0.5"/>
+        <line x1="110" y1="180" x2="210" y2="180" stroke="rgba(232,69,26,0.15)" stroke-width="0.5"/>
+        <line x1="110" y1="220" x2="210" y2="220" stroke="rgba(232,69,26,0.15)" stroke-width="0.5"/>
+      </svg>
+    </div>
+    <div class="hero-badge">
+      <span>NEW</span>
+      <span>DROP</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Structured Silhouettes <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">Sustainable Materials <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">Global Free Shipping <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">60-Day Returns <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">SS 2026 Now Live <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">Limited Edition Pieces <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">Structured Silhouettes <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">Sustainable Materials <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">Global Free Shipping <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">60-Day Returns <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">SS 2026 Now Live <span class="marquee-dot">●</span></span>
+    <span class="marquee-item">Limited Edition Pieces <span class="marquee-dot">●</span></span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-header">
+    <div>
+      <div class="section-label">New Collection</div>
+      <h2>CURATED<br>PIECES</h2>
+    </div>
+    <a href="#" class="btn-ghost">View All →</a>
+  </div>
+
+  <div class="products-grid">
+    <!-- Card 1 - Large -->
+    <div class="product-card large">
+      <div class="product-card-bg">
+        <svg class="pc-pattern" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+          <rect width="800" height="600" fill="#111"/>
+          <rect x="200" y="80" width="400" height="440" rx="8" fill="rgba(232,69,26,0.12)" stroke="rgba(232,69,26,0.3)" stroke-width="1"/>
+          <rect x="260" y="120" width="280" height="360" rx="4" fill="rgba(232,69,26,0.06)"/>
+          <circle cx="400" cy="60" r="30" fill="rgba(245,242,237,0.07)"/>
+          <line x1="200" y1="260" x2="600" y2="260" stroke="rgba(232,69,26,0.2)" stroke-width="0.5"/>
+          <text x="400" y="560" text-anchor="middle" font-family="sans-serif" font-size="72" fill="rgba(245,242,237,0.03)" letter-spacing="8">COM TAM</text>
+        </svg>
+      </div>
+      <button class="product-add">+</button>
+      <div class="product-info">
+        <div class="product-cat">Outerwear</div>
+        <div class="product-name">DURIAN COAT</div>
+        <div class="product-price">$420 USD</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-card-bg">
+        <svg class="pc-pattern" viewBox="0 0 400 530" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="530" fill="#161616"/>
+          <circle cx="200" cy="200" r="120" fill="rgba(245,242,237,0.04)" stroke="rgba(245,242,237,0.1)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="80" fill="rgba(232,69,26,0.08)"/>
+          <line x1="0" y1="200" x2="400" y2="200" stroke="rgba(245,242,237,0.06)" stroke-width="0.5"/>
+          <line x1="200" y1="0" x2="200" y2="530" stroke="rgba(245,242,237,0.06)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <button class="product-add">+</button>
+      <div class="product-info">
+        <div class="product-cat">Tops</div>
+        <div class="product-name">VOID TEE</div>
+        <div class="product-price">$95 USD</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-card-bg">
+        <svg class="pc-pattern" viewBox="0 0 400 530" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="530" fill="#0e0e0e"/>
+          <polygon points="200,60 340,300 60,300" fill="rgba(232,69,26,0.1)" stroke="rgba(232,69,26,0.35)" stroke-width="1"/>
+          <polygon points="200,120 300,300 100,300" fill="rgba(232,69,26,0.06)"/>
+          <rect x="80" y="340" width="240" height="120" rx="4" fill="rgba(245,242,237,0.04)"/>
+        </svg>
+      </div>
+      <button class="product-add">+</button>
+      <div class="product-info">
+        <div class="product-cat">Bottoms</div>
+        <div class="product-name">GRID PANTS</div>
+        <div class="product-price">$185 USD</div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="product-card-bg">
+        <svg class="pc-pattern" viewBox="0 0 400 530" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="530" fill="#131313"/>
+          <rect x="60" y="60" width="280" height="410" rx="6" fill="rgba(245,242,237,0.03)" stroke="rgba(245,242,237,0.08)" stroke-width="1"/>
+          <rect x="100" y="100" width="200" height="330" rx="4" fill="rgba(232,69,26,0.07)"/>
+          <line x1="60" y1="265" x2="340" y2="265" stroke="rgba(232,69,26,0.2)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <button class="product-add">+</button>
+      <div class="product-info">
+        <div class="product-cat">Layering</div>
+        <div class="product-name">MONO VEST</div>
+        <div class="product-price">$155 USD</div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card">
+      <div class="product-card-bg">
+        <svg class="pc-pattern" viewBox="0 0 400 530" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="530" fill="#101010"/>
+          <ellipse cx="200" cy="265" rx="140" ry="180" fill="rgba(232,69,26,0.09)" stroke="rgba(232,69,26,0.3)" stroke-width="1"/>
+          <ellipse cx="200" cy="265" rx="90" ry="120" fill="rgba(232,69,26,0.05)"/>
+          <circle cx="200" cy="265" r="30" fill="rgba(232,69,26,0.15)"/>
+        </svg>
+      </div>
+      <button class="product-add">+</button>
+      <div class="product-info">
+        <div class="product-cat">Accessories</div>
+        <div class="product-name">ORBIT BAG</div>
+        <div class="product-price">$220 USD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">Why COM TAM</div>
+  <h2>BUILT<br>DIFFERENT</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon">◈</div>
+      <div class="feat-title">Material First</div>
+      <p class="feat-text">Every fabric is tested for 200+ hours before reaching our atelier. Only what survives makes the cut.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">⬡</div>
+      <div class="feat-title">Zero Compromise</div>
+      <p class="feat-text">No seasonal shortcuts. Our patterns are engineered to move precisely with the human body.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">⊕</div>
+      <div class="feat-title">Carbon Neutral</div>
+      <p class="feat-text">Every shipment offset. Every material traceable. Sustainability isn't marketing—it's accountability.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">⌬</div>
+      <div class="feat-title">Lifetime Repair</div>
+      <p class="feat-text">Buy once. Wear forever. Our repair program keeps your FORMA pieces in rotation indefinitely.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo">
+  <div>
+    <div class="promo-tag">Limited Time</div>
+    <h2>SUMMER<br>EDIT<br>—30%</h2>
+  </div>
+  <div class="promo-right">
+    <p class="promo-desc">
+      Selected pieces from the archive marked down for one week only. Once they're gone, they're gone—FORMA never restocks retired designs.
+    </p>
+    <a href="#" class="btn-white">Shop the Sale</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">Community</div>
+  <h2>WORN<br>WORLDWIDE</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The Apex Coat changed how I think about outerwear. Three seasons in and it still looks like day one. Nothing else comes close."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">KL</div>
+        <div>
+          <div class="testi-name">Kai L.</div>
+          <div class="testi-role">Berlin, Germany</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I've worn FORMA to meetings, gallery openings, and weekend hikes. The versatility is unmatched. Worth every cent."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MS</div>
+        <div>
+          <div class="testi-name">Mara S.</div>
+          <div class="testi-role">New York, USA</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Finally a brand that treats sustainability as a baseline, not a selling point. The quality speaks louder than any campaign."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JT</div>
+        <div>
+          <div class="testi-name">Jonas T.</div>
+          <div class="testi-role">Tokyo, Japan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="nl-left">
+    <h3>STAY IN<br>THE LOOP</h3>
+    <p class="nl-sub">Early access. No noise. Unsubscribe anytime.</p>
+  </div>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com">
+    <button class="nl-btn">Join</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">FOR<span>M</span>A</a>
+      <p class="footer-tagline">Precision-engineered apparel for those who live at the edge of culture.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Outerwear</a></li>
+        <li><a href="#">Tops</a></li>
+        <li><a href="#">Bottoms</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Lookbook</a></li>
+        <li><a href="#">Stockists</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Lifetime Repair</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 COM TAM. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
